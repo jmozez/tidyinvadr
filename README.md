@@ -187,6 +187,16 @@ dplyr::bind_rows(scores) |>
 #> 2 tss         0.597
 ```
 
+## Ask tidyvisor
+
+`inv_interpret()` explains a result in plain sentences: the spread
+rate, lag phase, n50 or best dispersal kernel with their uncertainty,
+what to check next (recording effort, the kernel tail) and how to report
+it, with the Results sentence, figure and methods for the paper.
+`inv_advise()` recommends the analysis before it is run. With
+[tidyvisor](https://tidyvisor.in4metrix.dev) installed, `tidyvisor()`
+calls them for you.
+
 ## Data
 
 | Dataset | Content | Source |

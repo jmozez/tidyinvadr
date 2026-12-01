@@ -1,0 +1,57 @@
+---
+title: "Gallery"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5, dpi = 110, message = FALSE)
+```
+
+Every plot tidyinvasion draws, with the code. All are ggplot2 objects.
+
+```{r setup}
+library(tidyinvasion)
+library(ggplot2)
+toads <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year, species = species)
+```
+
+## Occurrence records
+
+```{r occ, fig.height = 5.5}
+autoplot(toads)
+```
+
+## Spread of the range front
+
+```{r spread}
+autoplot(inv_spread_rate(toads, origin = c(145.79, -17.10), quantile = 0.95))
+```
+
+## Lag phase
+
+```{r lag}
+autoplot(inv_lag_phase(toads))
+```
+
+## Establishment and propagule pressure
+
+```{r establishment}
+autoplot(inv_establishment_prob(inv_introductions, established, propagule_size, model = "weibull"))
+```
+
+## Dispersal kernels
+
+```{r kernel}
+kern <- inv_dispersal_kernel(inv_dispersal, distance_m)
+autoplot(kern)
+autoplot(kern, type = "tail")
+```
+
+## Spatial block cross-validation
+
+Folds for species distribution models, blocked in space so that test
+points are not next to training points:
+
+```{r blocks, fig.height = 5}
+set.seed(1)
+autoplot(inv_spatial_block_cv(inv_sdm_data, lon = lon, lat = lat, v = 5, block_size = 1.5))
+```
