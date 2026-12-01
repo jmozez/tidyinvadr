@@ -120,3 +120,36 @@ test_that("no lag is reported for pure exponential growth", {
   expect_false(lag$lag_detected)
   expect_error(inv_lag_phase(data.frame(t = 1:4), time = t), "time steps")
 })
+
+test_that("several origins measure distances to the nearest site", {
+  pts <- data.frame(lon = c(0, 10, 0.1, 10.1), lat = c(0, 0, 0, 0))
+  d1 <- inv_distance(pts, origin = c(0, 0), lon = lon, lat = lat)$distance_km
+  d2 <- inv_distance(pts, origin = rbind(c(0, 0), c(10, 0)),
+    lon = lon, lat = lat)$distance_km
+  expect_gt(d1[2], 1000)
+  expect_lt(max(d2), 12)
+  expect_equal(d2[c(1, 2)], c(0, 0))
+  df <- data.frame(x = c(0, 10), y = c(0, 0))
+  expect_equal(inv_distance(pts, origin = df, lon = lon, lat = lat)$distance_km, d2)
+  expect_error(inv_distance(pts, origin = 1:3, lon = lon, lat = lat), "two columns")
+})
+
+test_that("the cane toad front from its release sites advances steadily", {
+  toads <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year,
+    species = species)
+  one <- glance(inv_spread_rate(toads, origin = c(145.79, -17.10), quantile = 0.95))
+  all <- glance(inv_spread_rate(toads,
+    origin = cane_toad_releases[c("lon", "lat")], quantile = 0.95))
+  expect_identical(all$n_origins, 5L)
+  expect_gt(all$rate_km, one$rate_km)
+  expect_gt(all$r.squared, 0.8)
+})
+
+test_that("inv_lag_phase() names a slowdown rather than calling it a lag", {
+  lag <- inv_lag_phase(inv_occurrence(cane_toad, lon = lon, lat = lat, time = year,
+    species = species))
+  g <- glance(lag)
+  expect_identical(g$pattern, "slowdown")
+  expect_false(g$lag_detected)
+  expect_output(print(lag), "growth slowed")
+})

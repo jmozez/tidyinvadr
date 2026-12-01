@@ -5,8 +5,10 @@
 #' (assuming metres) for projected coordinates.
 #'
 #' @param .data A data frame, [inv_occurrence()] table or `sf` POINT layer.
-#' @param origin Numeric vector of length two: the x (longitude) and y
-#'   (latitude) of the origin.
+#' @param origin The introduction point: a numeric vector of length two, the
+#'   x (longitude) and y (latitude). For an invasion started at several
+#'   sites, a matrix or data frame with two columns (x, y) and one row per
+#'   site: the distance is then to the nearest site.
 #' @param lon,lat <[`tidy-select`][tidyselect::language]> Coordinate columns.
 #'   Not needed for `<inv_occurrence>` or `sf` input.
 #' @param name Name of the new column.
@@ -17,17 +19,35 @@
 #' inv_distance(cane_toad, origin = c(145.79, -17.10), lon = lon, lat = lat)
 inv_distance <- function(.data, origin, lon = NULL, lat = NULL, name = "distance_km") {
   check_data_frame(.data)
-  check_origin(origin)
+  origin <- check_origin(origin)
   xy <- resolve_coords(.data, rlang::enquo(lon), rlang::enquo(lat))
-  .data[[name]] <- inv_dist_km(origin[1], origin[2], xy$x, xy$y, geographic = xy$geographic)
+  .data[[name]] <- inv_dist_nearest(origin, xy$x, xy$y, geographic = xy$geographic)
   .data
 }
 
+# Origins as a two-column matrix (x, y): one point, or several introduction
+# sites given as a matrix or a data frame with two numeric columns.
 check_origin <- function(origin, call = rlang::caller_env()) {
-  if (!is.numeric(origin) || length(origin) != 2 || anyNA(origin)) {
-    cli::cli_abort("{.arg origin} must be a numeric vector of length 2 (x, y).", call = call)
+  if (is.data.frame(origin)) origin <- as.matrix(origin)
+  if (is.numeric(origin) && is.null(dim(origin)) && length(origin) == 2) {
+    origin <- matrix(origin, ncol = 2)
   }
-  invisible(origin)
+  if (!is.numeric(origin) || !is.matrix(origin) || ncol(origin) != 2 ||
+      nrow(origin) < 1 || anyNA(origin)) {
+    cli::cli_abort(c(
+      "{.arg origin} must be a numeric vector of length 2 (x, y),",
+      i = "or a matrix or data frame with two columns (x, y), one row per introduction site."
+    ), call = call)
+  }
+  unname(origin)
+}
+
+# Distance (km) from each point to the nearest origin.
+inv_dist_nearest <- function(origin, x, y, geographic) {
+  d <- vapply(seq_len(nrow(origin)), function(i) {
+    inv_dist_km(origin[i, 1], origin[i, 2], x, y, geographic = geographic)
+  }, numeric(length(x)))
+  if (is.matrix(d)) apply(d, 1, min) else min(d)
 }
 
 # Convex hull area (km^2) of projected points.
@@ -63,8 +83,13 @@ hull_area <- function(x, y) {
 #'   time (numeric year, `Date` or `POSIXct`). Defaults to the time column of
 #'   an `<inv_occurrence>`.
 #' @param lon,lat <[`tidy-select`][tidyselect::language]> Coordinate columns.
-#' @param origin Numeric vector of length two giving the introduction point.
-#'   Defaults to the mean location of the earliest records.
+#' @param origin The introduction point: a numeric vector of length two
+#'   (x, y), or, when the species was released at several sites, a matrix or
+#'   data frame with two columns and one row per site, so each record's
+#'   distance is measured from the nearest site. Defaults to the mean
+#'   location of the earliest records. With several release sites, a single
+#'   origin makes the front jump to the farthest site at once and
+#'   underestimates the spread rate.
 #' @param method One of `"front"`, `"first_record"` or `"area"`.
 #' @param quantile Quantile of distances used as the range front with
 #'   `method = "front"`. Values below 1 reduce the effect of outlying records.
@@ -89,11 +114,16 @@ hull_area <- function(x, y) {
 #' @export
 #' @examples
 #' occ <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year)
-#' spread <- inv_spread_rate(occ, origin = c(145.79, -17.10), quantile = 0.95)
+#' # distance from the nearest of the 1935-1937 release sites
+#' spread <- inv_spread_rate(occ,
+#'   origin = cane_toad_releases[c("lon", "lat")], quantile = 0.95
+#' )
 #' spread
 #' glance(spread)
 #'
-#' inv_spread_rate(occ, origin = c(145.79, -17.10), method = "first_record")
+#' inv_spread_rate(occ, origin = cane_toad_releases[c("lon", "lat")],
+#'   method = "first_record"
+#' )
 inv_spread_rate <- function(.data, time = NULL, lon = NULL, lat = NULL, origin = NULL,
                             method = c("front", "first_record", "area"),
                             quantile = 1, cell_size = 0.5, min_records = 1,
@@ -117,8 +147,8 @@ inv_spread_rate <- function(.data, time = NULL, lon = NULL, lat = NULL, origin =
     first <- t == min(t)
     origin <- c(mean(x[first]), mean(y[first]))
   }
-  check_origin(origin)
-  d <- inv_dist_km(origin[1], origin[2], x, y, geographic = xy$geographic)
+  origin <- check_origin(origin)
+  d <- inv_dist_nearest(origin, x, y, geographic = xy$geographic)
   times <- sort(unique(t))
 
   out <- switch(method,
@@ -131,7 +161,7 @@ inv_spread_rate <- function(.data, time = NULL, lon = NULL, lat = NULL, origin =
       tibble::tibble(time = m[, 1], distance_km = m[, 2], n = as.integer(m[, 3]))
     },
     area = {
-      p <- project_km(x, y, origin[1], origin[2], geographic = xy$geographic)
+      p <- project_km(x, y, origin[1, 1], origin[1, 2], geographic = xy$geographic)
       rows <- lapply(times, function(tt) {
         keep <- t <= tt
         c(tt, sqrt(hull_area(p$x[keep], p$y[keep]) / pi), sum(keep))
@@ -388,7 +418,10 @@ print.inv_kernel <- function(x, ...) {
 #' @param delta_aic AIC improvement needed to declare a lag phase.
 #'
 #' @return An object of class `inv_lag`: a list with the series (`time`, `n`,
-#'   `cumulative`, fitted values), breakpoint, growth rates and AIC values.
+#'   `cumulative`, fitted values), breakpoint, growth rates, AIC values and
+#'   the `pattern`: `"lag"` (slow growth, then faster), `"slowdown"` (two
+#'   phases fit better, but growth slowed after the break, as when a range
+#'   fills up; not a lag) or `"one phase"`.
 #'   Use [tidy()], [glance()], [augment()] and [autoplot()].
 #' @references Aikio, S., Duncan, R. P. and Hulme, P. E. (2010). Lag-phases
 #'   in alien plant invasions: separating the facts from the artefacts.
@@ -446,10 +479,23 @@ inv_lag_phase <- function(.data, time = NULL, count = NULL, min_points = 3,
     list(
       series = series, breakpoint = bp, rate_lag = rate_lag, rate_expansion = rate_exp,
       rate_single = unname(stats::coef(fit1)[2]), aic_single = aic1, aic_two_phase = aic2,
-      lag_detected = lag, start = min(tt)
+      lag_detected = lag, start = min(tt),
+      pattern = lag_pattern(lag, aic1 - aic2 > delta_aic, rate_exp, rate_lag)
     ),
     class = "inv_lag"
   )
+}
+
+# What the two-phase fit shows: a lag (slow, then faster growth), a slowdown
+# (faster, then slower growth, as when the range fills up), or one phase.
+lag_pattern <- function(lag, two_phase, rate_exp, rate_lag) {
+  if (lag) {
+    "lag"
+  } else if (two_phase && rate_exp < rate_lag) {
+    "slowdown"
+  } else {
+    "one phase"
+  }
 }
 
 #' @export
@@ -459,6 +505,11 @@ print.inv_lag <- function(x, ...) {
     cat_line(paste(
       "Lag phase detected: ends at {signif(x$breakpoint, 6)} after",
       "{signif(x$breakpoint - x$start, 4)} time units"
+    ))
+  } else if (identical(x$pattern, "slowdown")) {
+    cat_line(paste(
+      "No lag phase: growth slowed after {signif(x$breakpoint, 6)}",
+      "(two phases fit better, but the second is slower)"
     ))
   } else {
     cat_line("No lag phase detected")

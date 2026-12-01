@@ -74,11 +74,15 @@ toads <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year,
 toads
 ```
 
-How fast has the range front advanced? The 95th percentile of distances
-from Gordonvale limits the effect of stray records:
+How fast has the range front advanced? Toads were released at five sites
+along the Queensland coast from 1935 to 1937 (`cane_toad_releases`), so
+each record's distance is measured from the nearest release site; the 95th
+percentile of distances limits the effect of stray records:
 
 ```{r spread}
-spread <- inv_spread_rate(toads, origin = c(145.79, -17.10), quantile = 0.95)
+cane_toad_releases
+spread <- inv_spread_rate(toads, origin = cane_toad_releases[c("lon", "lat")],
+  quantile = 0.95)
 glance(spread)
 ```
 

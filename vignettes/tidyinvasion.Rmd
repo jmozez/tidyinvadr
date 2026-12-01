@@ -41,11 +41,19 @@ autoplot(toads)
 
 ## How fast is the front moving?
 
-The 95th percentile of distances from the release site tracks the front
-while ignoring stray records:
+Toads were first released at Gordonvale in 1935, and toads bred there were
+released in four more sugar-growing districts by 1937
+(`cane_toad_releases`). Measuring from Gordonvale alone would make the front
+jump 1,100 km in 1937, when the Bundaberg toads are first recorded, so each
+record's distance is taken from the nearest release site. The 95th
+percentile of these distances tracks the front while ignoring stray
+records:
 
 ```{r}
-spread <- inv_spread_rate(toads, origin = c(145.79, -17.10), quantile = 0.95)
+cane_toad_releases
+spread <- inv_spread_rate(toads,
+  origin = cane_toad_releases[c("lon", "lat")], quantile = 0.95
+)
 glance(spread)
 autoplot(spread)
 ```
