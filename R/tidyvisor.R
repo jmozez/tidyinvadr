@@ -26,8 +26,10 @@
 #' @return An `inv_advice` or an `inv_interpretation` object, printed as
 #'   sentences, with the advice in its `sections`.
 #' @examples
-#' toads <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year,
-#'   species = species)
+#' toads <- inv_occurrence(cane_toad,
+#'   lon = lon, lat = lat, time = year,
+#'   species = species
+#' )
 #' inv_advise(toads, "spread")
 #' inv_interpret(inv_spread_rate(toads, origin = c(145.79, -17.10)))
 #' @export
@@ -41,8 +43,10 @@ inv_advise <- function(x, question = c("spread", "lag", "establishment", "disper
     tm <- inv_meta(x)$time
     if (!is.null(tm) && tm %in% names(x)) {
       yrs <- x[[tm]]
-      add("Time span", sprintf("%s to %s (%d time steps with records)", min(yrs, na.rm = TRUE), max(yrs, na.rm = TRUE), length(unique(yrs))),
-          "occurrence records grow with recording effort as well as with the invasion: a front built from the farthest records is more robust than counts")
+      add(
+        "Time span", sprintf("%s to %s (%d time steps with records)", min(yrs, na.rm = TRUE), max(yrs, na.rm = TRUE), length(unique(yrs))),
+        "occurrence records grow with recording effort as well as with the invasion: a front built from the farthest records is more robust than counts"
+      )
     }
   }
   if (anyNA(x)) add("Missing values", sum(is.na(x)))
@@ -164,28 +168,38 @@ inv_interpret.inv_lag <- function(x, ...) {
       sprintf("Growth was slow until %s (rate %s), then faster (rate %s): a lag phase of %s time units.", inv_time(x$breakpoint), inv_num(x$rate_lag), inv_num(x$rate_expansion), inv_num(x$breakpoint - x$start))
     } else if (two) {
       sprintf("But growth was faster before the break (rate %s) than after it (rate %s): the population slowed, it did not lag. This is not a lag phase.", inv_num(x$rate_lag), inv_num(x$rate_expansion))
-    } else "There is no evidence of a lag phase."
+    } else {
+      "There is no evidence of a lag phase."
+    }
   )
   after <- c(
     if (x$breakpoint - x$start < 3) "The break falls in the first few time steps, where records are sparse: it may reflect early recording, not the invasion.",
     "Check whether recording effort changed at the break (new surveys, citizen science) before interpreting it."
   )
-  paper <- c("Results: report both models' AIC, the break point and the growth rates before and after it.",
+  paper <- c(
+    "Results: report both models' AIC, the break point and the growth rates before and after it.",
     "Figure: log records against time with both phases: autoplot(lag)", inv_fig_rules,
-    inv_methods("the broken-stick model, the minimum points per phase, the AIC threshold"))
+    inv_methods("the broken-stick model, the minimum points per phase, the AIC threshold")
+  )
   inv_interp(list(`Lag phase` = lines), Filter(Negate(is.null), after), paper)
 }
 
 #' @export
 inv_interpret.inv_establishment <- function(x, ...) {
   g <- generics::glance(x)
-  lines <- c(sprintf("%s model of establishment from %d introductions: half of introductions establish at a propagule size of %s (n50).", g$model, g$n, inv_num(g$n50)),
-    if (!g$converged) "The fit did not converge: check the data and try another model.")
-  after <- c("Compare models (exponential, Weibull, logistic) by AIC before reporting n50.",
-    "Propagule pressure is confounded with pathway and species: model them together where the data allow.")
-  paper <- c(sprintf("Results: 'Half of introductions established at about %s individuals (n50).'", inv_num(g$n50)),
+  lines <- c(
+    sprintf("%s model of establishment from %d introductions: half of introductions establish at a propagule size of %s (n50).", g$model, g$n, inv_num(g$n50)),
+    if (!g$converged) "The fit did not converge: check the data and try another model."
+  )
+  after <- c(
+    "Compare models (exponential, Weibull, logistic) by AIC before reporting n50.",
+    "Propagule pressure is confounded with pathway and species: model them together where the data allow."
+  )
+  paper <- c(
+    sprintf("Results: 'Half of introductions established at about %s individuals (n50).'", inv_num(g$n50)),
     "Figure: probability of establishment against propagule size, with the fitted curve and the observed outcomes.", inv_fig_rules,
-    inv_methods("the dose-response model (Leung et al. 2004) and how establishment was defined"))
+    inv_methods("the dose-response model (Leung et al. 2004) and how establishment was defined")
+  )
   inv_interp(list(Establishment = Filter(Negate(is.null), lines)), after, paper)
 }
 
@@ -202,9 +216,11 @@ inv_interpret.inv_kernel <- function(x, ...) {
     if (nrow(good) > 1) "Several families fit equally well but differ in the tail: report the tail (99th percentile) from each, since the tail sets the speed of spread.",
     "Plot the tails on a log scale (autoplot(kernel, type = \"tail\")) to see where the families part."
   )
-  paper <- c(sprintf("Results: 'Dispersal distances were best described by a %s kernel (mean %s, 99th percentile %s).'", good$family[1], inv_num(good$mean_distance[1]), inv_num(good$q99_distance[1])),
+  paper <- c(
+    sprintf("Results: 'Dispersal distances were best described by a %s kernel (mean %s, 99th percentile %s).'", good$family[1], inv_num(good$mean_distance[1]), inv_num(good$q99_distance[1])),
     "Figure: the observed distances with the fitted kernels: autoplot(kernel)", inv_fig_rules,
-    inv_methods("the kernel families, maximum likelihood fitting and model selection by AIC"))
+    inv_methods("the kernel families, maximum likelihood fitting and model selection by AIC")
+  )
   inv_interp(list(Dispersal = lines), Filter(Negate(is.null), after), paper)
 }
 # nolint end
