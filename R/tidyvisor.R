@@ -34,8 +34,9 @@
 inv_advise <- function(x, question = c("spread", "lag", "establishment", "dispersal", "detection", "impact"), ...) {
   question <- rlang::arg_match(question)
   if (!is.data.frame(x)) cli::cli_abort("{.arg x} must be a data frame.")
-  rows <- list(inv_check("Records", nrow(x)))
-  add <- function(check, value, meaning = "") rows[[length(rows) + 1]] <<- inv_check(check, value, meaning)
+  ck <- new.env()
+  ck$rows <- list(inv_check("Records", nrow(x)))
+  add <- function(check, value, meaning = "") ck$rows[[length(ck$rows) + 1]] <- inv_check(check, value, meaning)
   if (inherits(x, "inv_occurrence")) {
     tm <- inv_meta(x)$time
     if (!is.null(tm) && tm %in% names(x)) {
@@ -74,7 +75,7 @@ inv_advise <- function(x, question = c("spread", "lag", "establishment", "disper
       step("Report", "The category with the confidence and the mechanism", "", "")
     )
   )
-  structure(list(question = question, checks = do.call(rbind, rows), advice = adv), class = "inv_advice")
+  structure(list(question = question, checks = do.call(rbind, ck$rows), advice = adv), class = "inv_advice")
 }
 
 inv_check <- function(check, value, meaning = "") tibble::tibble(check = check, value = as.character(value), meaning = meaning)
