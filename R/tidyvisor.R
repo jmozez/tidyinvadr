@@ -31,7 +31,9 @@
 #'   species = species
 #' )
 #' inv_advise(toads, "spread")
-#' inv_interpret(inv_spread_rate(toads, origin = c(145.79, -17.10)))
+#' inv_interpret(inv_spread_rate(toads,
+#'   origin = cane_toad_releases[c("lon", "lat")]
+#' ))
 #' @export
 inv_advise <- function(x, question = c("spread", "lag", "establishment", "dispersal", "detection", "impact"), ...) {
   question <- rlang::arg_match(question)
@@ -54,7 +56,8 @@ inv_advise <- function(x, question = c("spread", "lag", "establishment", "disper
   adv <- switch(question,
     spread = rbind(
       step("Clean", "Remove records with large coordinate uncertainty and duplicates", "One stray record far beyond the front inflates the rate.", ""),
-      step("Estimate", "Front distance from the origin over time, using an upper quantile", "The 95th percentile of distances tracks the front while ignoring isolated outliers; the slope is the spread rate.", "inv_spread_rate(occ, origin = c(lon, lat), quantile = 0.95)"),
+      step("Origins", "Every introduction site, not only the first", "With releases at several sites, distances from one origin make the front jump to the farthest site and understate the spread rate; give all sites and the distance is to the nearest.", ""),
+      step("Estimate", "Front distance from the nearest origin over time, using an upper quantile", "The 95th percentile of distances tracks the front while ignoring isolated outliers; the slope is the spread rate.", "inv_spread_rate(occ, origin = sites[c(\"lon\", \"lat\")], quantile = 0.95)"),
       step("Compare", "Compare with Skellam's diffusion prediction", "A rate faster than reaction-diffusion predicts points to long-distance (human-assisted) dispersal.", "inv_reaction_diffusion(...)")
     ),
     lag = rbind(
@@ -143,7 +146,8 @@ inv_interpret.inv_spread <- function(x, ...) {
   u <- inv_meta(x)$units
   lines <- c(
     sprintf("The front advanced %s %s per year (95%% CI %s to %s; R^2 = %s, %s, %d time steps).", inv_num(g$rate_km), u, inv_num(g$conf.low), inv_num(g$conf.high), inv_num(g$r.squared), inv_p(g$p.value), g$n),
-    if (g$r.squared < 0.7) "The straight line explains the front poorly: the rate probably changed over time; fit it over shorter periods or look for a lag phase (inv_lag_phase())."
+    if (g$r.squared < 0.7) "The straight line explains the front poorly: if the species was released at several sites, give them all as origin; otherwise the rate probably changed over time, so fit shorter periods or look for a lag phase (inv_lag_phase()).",
+    if (!is.null(g$n_origins) && g$n_origins > 1) sprintf("Distances are to the nearest of %d introduction sites.", g$n_origins)
   )
   after <- c(
     "Plot the front over time (autoplot(spread)) and check the line follows it; a front that speeds up suggests evolving dispersal (as in the cane toad) or human transport.",
@@ -166,7 +170,7 @@ inv_interpret.inv_lag <- function(x, ...) {
     sprintf("A two-phase model is %s supported than one phase (delta AIC = %s), with a break at %s.", if (two) "better" else "not better", inv_num(d_aic), inv_time(x$breakpoint)),
     if (x$lag_detected) {
       sprintf("Growth was slow until %s (rate %s), then faster (rate %s): a lag phase of %s time units.", inv_time(x$breakpoint), inv_num(x$rate_lag), inv_num(x$rate_expansion), inv_num(x$breakpoint - x$start))
-    } else if (two) {
+    } else if (identical(x$pattern, "slowdown") || two) {
       sprintf("But growth was faster before the break (rate %s) than after it (rate %s): the population slowed, it did not lag. This is not a lag phase.", inv_num(x$rate_lag), inv_num(x$rate_expansion))
     } else {
       "There is no evidence of a lag phase."

@@ -48,8 +48,12 @@ Questions:
 }
 }
 \examples{
-toads <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year,
-  species = species)
+toads <- inv_occurrence(cane_toad,
+  lon = lon, lat = lat, time = year,
+  species = species
+)
 inv_advise(toads, "spread")
-inv_interpret(inv_spread_rate(toads, origin = c(145.79, -17.10)))
+inv_interpret(inv_spread_rate(toads,
+  origin = cane_toad_releases[c("lon", "lat")]
+))
 }

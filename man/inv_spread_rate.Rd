@@ -32,8 +32,13 @@ an \verb{<inv_occurrence>}.}
 
 \item{lon, lat}{<\code{\link[tidyselect:language]{tidy-select}}> Coordinate columns.}
 
-\item{origin}{Numeric vector of length two giving the introduction point.
-Defaults to the mean location of the earliest records.}
+\item{origin}{The introduction point: a numeric vector of length two
+(x, y), or, when the species was released at several sites, a matrix or
+data frame with two columns and one row per site, so each record's
+distance is measured from the nearest site. Defaults to the mean
+location of the earliest records. With several release sites, a single
+origin makes the front jump to the farthest site at once and
+underestimates the spread rate.}
 
 \item{method}{One of \code{"front"}, \code{"first_record"} or \code{"area"}.}
 
@@ -74,11 +79,16 @@ up to each time, converted to an equivalent radius \code{sqrt(area / pi)}
 }
 \examples{
 occ <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year)
-spread <- inv_spread_rate(occ, origin = c(145.79, -17.10), quantile = 0.95)
+# distance from the nearest of the 1935-1937 release sites
+spread <- inv_spread_rate(occ,
+  origin = cane_toad_releases[c("lon", "lat")], quantile = 0.95
+)
 spread
 glance(spread)
 
-inv_spread_rate(occ, origin = c(145.79, -17.10), method = "first_record")
+inv_spread_rate(occ, origin = cane_toad_releases[c("lon", "lat")],
+  method = "first_record"
+)
 }
 \references{
 Gilbert, M., Gregoire, J.-C., Freise, J. F. and Heitland, W.

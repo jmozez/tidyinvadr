@@ -12,8 +12,10 @@ test_that("inv_advise() recommends an analysis for each question", {
 })
 
 test_that("inv_interpret() explains spread, lags, establishment and kernels", {
-  s <- inv_interpret(inv_spread_rate(toads, origin = c(145.79, -17.10), quantile = 0.95))
-  expect_match(s$sections$Spread[1], "front advanced 7.01 km")
+  sites <- cane_toad_releases[c("lon", "lat")]
+  s <- inv_interpret(inv_spread_rate(toads, origin = sites, quantile = 0.95))
+  expect_match(s$sections$Spread[1], "front advanced 17.7 km")
+  expect_true(any(grepl("nearest of 5", s$sections$Spread)))
   l <- inv_interpret(inv_lag_phase(toads))
   expect_true(any(grepl("not a lag phase", l$sections$`Lag phase`)))
   expect_true(any(grepl("1937.4", l$sections$`Lag phase`)))

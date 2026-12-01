@@ -85,7 +85,10 @@ glance(fit)
 head(augment(fit))
 
 occ <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year)
-spread <- inv_spread_rate(occ, origin = c(145.79, -17.10), quantile = 0.95)
+# distance from the nearest of the 1935-1937 release sites
+spread <- inv_spread_rate(occ,
+  origin = cane_toad_releases[c("lon", "lat")], quantile = 0.95
+)
 tidy(spread)
 glance(spread)
 }

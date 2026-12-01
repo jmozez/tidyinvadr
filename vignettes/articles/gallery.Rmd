@@ -23,7 +23,9 @@ autoplot(toads)
 ## Spread of the range front
 
 ```{r spread}
-autoplot(inv_spread_rate(toads, origin = c(145.79, -17.10), quantile = 0.95))
+autoplot(inv_spread_rate(toads,
+  origin = cane_toad_releases[c("lon", "lat")], quantile = 0.95
+))
 ```
 
 ## Lag phase
