@@ -34,6 +34,7 @@ needed. \code{sf} point layers are accepted when the sf package is installed.
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://tidyinvasion.in4metrix.dev/}
   \item \url{https://github.com/jmozez/tidyinvasion}
   \item Report bugs at \url{https://github.com/jmozez/tidyinvasion/issues}
 }
