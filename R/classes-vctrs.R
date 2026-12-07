@@ -376,7 +376,11 @@ is_inv_pathway <- function(x) inherits(x, "inv_pathway")
 new_inv_spread <- function(x, method, origin, units, fit, time_unit = "time") {
   summary <- c(
     Method = method,
-    Origin = paste(signif(origin, 6), collapse = ", "),
+    Origin = if (nrow(origin) == 1) {
+      paste(signif(origin, 6), collapse = ", ")
+    } else {
+      sprintf("%d sites (nearest)", nrow(origin))
+    },
     Rate = paste0(signif(stats::coef(fit)[[2]], 4), " km per ", time_unit)
   )
   meta <- list(method = method, origin = origin, units = units, fit = fit,

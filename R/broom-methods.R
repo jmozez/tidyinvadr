@@ -36,7 +36,10 @@ wald_ci <- function(est, se, conf_level, log_scale = FALSE) {
 #' head(augment(fit))
 #'
 #' occ <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year)
-#' spread <- inv_spread_rate(occ, origin = c(145.79, -17.10), quantile = 0.95)
+#' # distance from the nearest of the 1935-1937 release sites
+#' spread <- inv_spread_rate(occ,
+#'   origin = cane_toad_releases[c("lon", "lat")], quantile = 0.95
+#' )
 #' tidy(spread)
 #' glance(spread)
 NULL
@@ -147,6 +150,7 @@ tidy.inv_lag <- function(x, ...) {
 #' @export
 glance.inv_lag <- function(x, ...) {
   tibble::tibble(
+    pattern = x$pattern %||% if (x$lag_detected) "lag" else "one phase",
     lag_detected = x$lag_detected,
     lag_end = if (x$lag_detected) x$breakpoint else NA_real_,
     lag_duration = if (x$lag_detected) x$breakpoint - x$start else NA_real_,
@@ -193,7 +197,8 @@ glance.inv_spread <- function(x, conf_level = NULL, ...) {
     std.error = unname(s$coefficients[2, 2]), conf.low = unname(ci[2, 1]),
     conf.high = unname(ci[2, 2]), r.squared = s$r.squared,
     p.value = unname(s$coefficients[2, 4]), n = nrow(x),
-    origin_x = meta$origin[1], origin_y = meta$origin[2]
+    origin_x = meta$origin[1, 1], origin_y = meta$origin[1, 2],
+    n_origins = nrow(meta$origin)
   )
 }
 

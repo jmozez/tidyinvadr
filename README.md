@@ -1,10 +1,11 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# tidyinvasion
+# tidyinvasion <a href="https://tidyinvasion.in4metrix.dev/"><img src="man/figures/logo.png" align="right" height="139" alt="tidyinvasion website" /></a>
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/jmozez/tidyinvasion/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/R-CMD-check.yaml)
+[![Test coverage](https://github.com/jmozez/tidyinvasion/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/test-coverage.yaml)
 [![Lint](https://github.com/jmozez/tidyinvasion/actions/workflows/lint.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/lint.yaml)
 [![Website deploy](https://github.com/jmozez/tidyinvasion/actions/workflows/vercel.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/vercel.yaml)
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/jmozez/tidyinvasion)
@@ -79,17 +80,29 @@ toads
 #> #   licence <chr>
 ```
 
-How fast has the range front advanced? The 95th percentile of distances
-from Gordonvale limits the effect of stray records:
+How fast has the range front advanced? Toads were released at five sites
+along the Queensland coast from 1935 to 1937 (`cane_toad_releases`), so
+each record’s distance is measured from the nearest release site; the
+95th percentile of distances limits the effect of stray records:
 
 ``` r
-spread <- inv_spread_rate(toads, origin = c(145.79, -17.10), quantile = 0.95)
+cane_toad_releases
+#> # A tibble: 5 × 4
+#>   site         lon   lat first_record
+#>   <chr>      <dbl> <dbl>        <int>
+#> 1 Gordonvale  146. -17.1         1935
+#> 2 Ingham      146. -18.6         1936
+#> 3 Ayr         147. -19.6         1937
+#> 4 Mackay      149. -21.1         1937
+#> 5 Bundaberg   152. -24.9         1937
+spread <- inv_spread_rate(toads, origin = cane_toad_releases[c("lon", "lat")],
+  quantile = 0.95)
 glance(spread)
-#> # A tibble: 1 × 10
+#> # A tibble: 1 × 11
 #>   method rate_km std.error conf.low conf.high r.squared  p.value     n origin_x
 #>   <chr>    <dbl>     <dbl>    <dbl>     <dbl>     <dbl>    <dbl> <int>    <dbl>
-#> 1 front     7.01     0.669     5.68      8.34     0.555 3.64e-17    90     146.
-#> # ℹ 1 more variable: origin_y <dbl>
+#> 1 front     17.7     0.816     16.1      19.3     0.843 4.40e-37    90     146.
+#> # ℹ 2 more variables: origin_y <dbl>, n_origins <int>
 ```
 
 ``` r
@@ -102,11 +115,11 @@ Was there a lag phase before the expansion?
 
 ``` r
 inv_lag_phase(toads) |> glance()
-#> # A tibble: 1 × 8
-#>   lag_detected lag_end lag_duration doubling_time aic_single aic_two_phase
-#>   <lgl>          <dbl>        <dbl>         <dbl>      <dbl>         <dbl>
-#> 1 FALSE             NA           NA          12.1      -107.         -231.
-#> # ℹ 2 more variables: delta_aic <dbl>, n_times <int>
+#> # A tibble: 1 × 9
+#>   pattern  lag_detected lag_end lag_duration doubling_time aic_single
+#>   <chr>    <lgl>          <dbl>        <dbl>         <dbl>      <dbl>
+#> 1 slowdown FALSE             NA           NA          12.1      -107.
+#> # ℹ 3 more variables: aic_two_phase <dbl>, delta_aic <dbl>, n_times <int>
 ```
 
 ## Example: introduction and establishment
@@ -185,6 +198,16 @@ dplyr::bind_rows(scores) |>
 #> 1 boyce_index 0.712
 #> 2 tss         0.597
 ```
+
+## Ask tidyvisor
+
+`inv_interpret()` explains a result in plain sentences: the spread
+rate, lag phase, n50 or best dispersal kernel with their uncertainty,
+what to check next (recording effort, the kernel tail) and how to report
+it, with the Results sentence, figure and methods for the paper.
+`inv_advise()` recommends the analysis before it is run. With
+[tidyvisor](https://tidyvisor.in4metrix.dev) installed, `tidyvisor()`
+calls them for you.
 
 ## Data
 
