@@ -5,8 +5,8 @@
 ^README\.Rmd$
 ^\.github$
 ^\.lintr$
-^tidyinvasion\.Rcheck$
-^tidyinvasion.*\.tar\.gz$
+^tidyinvadr\.Rcheck$
+^tidyinvadr.*\.tar\.gz$
 ^README\.html$
 ^_pkgdown\.yml$
 ^docs$

@@ -14,7 +14,7 @@ inv_advise(
 inv_interpret(x, ...)
 }
 \arguments{
-\item{x}{A data frame (to be advised) or a tidyinvasion result (to be
+\item{x}{A data frame (to be advised) or a tidyinvadr result (to be
 interpreted).}
 
 \item{question}{What is asked (see above).}
@@ -34,7 +34,7 @@ next (and what not to), and how to report it in a paper.
 \details{
 With the tidyvisor package installed, \code{tidyvisor::tidyvisor()} hands
 invasion data and results to these functions, so the same statistical
-advisor covers every package of the family. tidyinvasion does not need
+advisor covers every package of the family. tidyinvadr does not need
 tidyvisor.
 
 Questions:

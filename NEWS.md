@@ -1,5 +1,8 @@
-# tidyinvasion (development version)
+# tidyinvadr (development version)
 
+* The package is renamed from tidyinvasion to tidyinvadr. The functions and
+  their `inv_` prefix are unchanged, so existing code only needs
+  `library(tidyinvadr)`. The website moves to <https://tidyinvadr.in4metrix.dev/>.
 * `inv_niche_overlap()` compares the niche of a species in its native and
   invaded ranges with the PCA-env framework (Broennimann et al. 2012):
   Schoener's D and Warren's I, the COUE niche dynamics (stability,
@@ -12,7 +15,7 @@
 * `inv_seicat_score()` classifies socio-economic impacts with the SEICAT
   scheme (Bacher et al. 2018), alongside the existing EICAT scoring.
 
-# tidyinvasion 0.1.0
+# tidyinvadr 0.1.0
 
 * First version. Covers introduction (propagule pressure, establishment
   dose-response, detection and occupancy), spread (distances, spread rates,

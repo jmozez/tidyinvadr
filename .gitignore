@@ -4,7 +4,7 @@
 .Rdata
 .httr-oauth
 .DS_Store
-tidyinvasion.Rcheck/
-tidyinvasion_*.tar.gz
+tidyinvadr.Rcheck/
+tidyinvadr_*.tar.gz
 README.html
 data-raw/cache/

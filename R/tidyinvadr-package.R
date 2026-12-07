@@ -1,6 +1,6 @@
-#' tidyinvasion: tidy tools for invasion biology
+#' tidyinvadr: tidy tools for invasion biology
 #'
-#' tidyinvasion covers the invasion process from introduction to impact.
+#' tidyinvadr covers the invasion process from introduction to impact.
 #' Functions are grouped by stage:
 #'
 #' * **Classes**: [inv_occurrence()], [inv_pathway()] and the `inv_spread`

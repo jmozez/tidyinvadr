@@ -9,9 +9,9 @@ wald_ci <- function(est, se, conf_level, log_scale = FALSE) {
   }
 }
 
-#' Tidy, glance and augment tidyinvasion models
+#' Tidy, glance and augment tidyinvadr models
 #'
-#' broom-style summaries for the model objects returned by tidyinvasion:
+#' broom-style summaries for the model objects returned by tidyinvadr:
 #' `tidy()` gives one row per parameter, `glance()` one row of model-level
 #' statistics and `augment()` the data with fitted values.
 #'

@@ -8,7 +8,7 @@
 #'
 #' With the tidyvisor package installed, `tidyvisor::tidyvisor()` hands
 #' invasion data and results to these functions, so the same statistical
-#' advisor covers every package of the family. tidyinvasion does not need
+#' advisor covers every package of the family. tidyinvadr does not need
 #' tidyvisor.
 #'
 #' Questions:
@@ -19,7 +19,7 @@
 #' * `"detection"`: how likely is a survey to detect the species?
 #' * `"impact"`: how severe are the impacts (EICAT)?
 #'
-#' @param x A data frame (to be advised) or a tidyinvasion result (to be
+#' @param x A data frame (to be advised) or a tidyinvadr result (to be
 #'   interpreted).
 #' @param question What is asked (see above).
 #' @param ... Not used.
@@ -113,7 +113,7 @@ inv_interpret <- function(x, ...) UseMethod("inv_interpret")
 #' @export
 inv_interpret.default <- function(x, ...) {
   cli::cli_abort(c(
-    "tidyinvasion cannot explain an object of class {.cls {class(x)}}.",
+    "tidyinvadr cannot explain an object of class {.cls {class(x)}}.",
     i = "It explains the results of {.fn inv_spread_rate}, {.fn inv_lag_phase}, {.fn inv_establishment_prob} and {.fn inv_dispersal_kernel}."
   ))
 }
@@ -122,7 +122,7 @@ inv_num <- function(x) trimws(formatC(signif(x, 3), digits = 3, format = "fg"))
 inv_time <- function(x) format(round(x, 1), nsmall = 1)
 inv_p <- function(p) if (is.na(p)) "p = NA" else if (p < 0.001) "p < 0.001" else sprintf("p = %.3f", p)
 inv_fig_rules <- "Figure style for journals: one column (about 85 mm); axes with units; a colour-blind-safe palette; intervals defined in the caption; text at least 8 pt; vector PDF."
-inv_methods <- function(what) sprintf("Methods: %s, and the software (R %s, tidyinvasion %s; citation(\"tidyinvasion\")).", what, paste(R.version$major, R.version$minor, sep = "."), as.character(utils::packageVersion("tidyinvasion")))
+inv_methods <- function(what) sprintf("Methods: %s, and the software (R %s, tidyinvadr %s; citation(\"tidyinvadr\")).", what, paste(R.version$major, R.version$minor, sep = "."), as.character(utils::packageVersion("tidyinvadr")))
 
 inv_interp <- function(sections, after = NULL, paper = NULL) {
   sections$`What to do next` <- after

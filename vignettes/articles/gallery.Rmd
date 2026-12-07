@@ -6,10 +6,10 @@ title: "Gallery"
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5, dpi = 110, message = FALSE)
 ```
 
-Every plot tidyinvasion draws, with the code. All are ggplot2 objects.
+Every plot tidyinvadr draws, with the code. All are ggplot2 objects.
 
 ```{r setup}
-library(tidyinvasion)
+library(tidyinvadr)
 library(ggplot2)
 toads <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year, species = species)
 ```

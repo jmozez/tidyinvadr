@@ -1,6 +1,6 @@
 # ggplot2 autoplot methods ------------------------------------------------
 
-#' Plot tidyinvasion objects
+#' Plot tidyinvadr objects
 #'
 #' `autoplot()` methods draw the standard figure for each kind of result:
 #'
