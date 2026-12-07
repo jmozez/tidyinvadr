@@ -8,7 +8,7 @@
 \alias{autoplot.inv_lag}
 \alias{autoplot.inv_establishment}
 \alias{autoplot.inv_spatial_block_cv}
-\title{Plot tidyinvasion objects}
+\title{Plot tidyinvadr objects}
 \usage{
 \method{autoplot}{inv_occurrence}(object, ...)
 

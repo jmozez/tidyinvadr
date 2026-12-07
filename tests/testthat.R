@@ -1,4 +1,4 @@
 library(testthat)
-library(tidyinvasion)
+library(tidyinvadr)
 
-test_check("tidyinvasion")
+test_check("tidyinvadr")

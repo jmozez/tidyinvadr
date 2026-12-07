@@ -413,7 +413,7 @@ make_inv_sdm <- function() {
   parsnip::set_model_mode("inv_sdm", "classification")
   for (eng in c("glm", "iwlr")) {
     parsnip::set_model_engine("inv_sdm", "classification", eng)
-    parsnip::set_dependency("inv_sdm", eng, "tidyinvasion", mode = "classification")
+    parsnip::set_dependency("inv_sdm", eng, "tidyinvadr", mode = "classification")
     parsnip::set_model_arg(
       model = "inv_sdm", eng = eng, parsnip = "degree", original = "degree",
       func = list(pkg = "dials", fun = "degree_int"), has_submodel = FALSE
@@ -422,7 +422,7 @@ make_inv_sdm <- function() {
       model = "inv_sdm", eng = eng, mode = "classification",
       value = list(
         interface = "data.frame", protect = c("x", "y", "weights"),
-        func = c(pkg = "tidyinvasion", fun = "inv_sdm_fit"),
+        func = c(pkg = "tidyinvadr", fun = "inv_sdm_fit"),
         defaults = list(method = eng)
       )
     )
@@ -462,24 +462,24 @@ make_inv_reaction_diffusion <- function() {
   parsnip::set_new_model("inv_reaction_diffusion")
   parsnip::set_model_mode("inv_reaction_diffusion", "regression")
   parsnip::set_model_engine("inv_reaction_diffusion", "regression", "skellam")
-  parsnip::set_dependency("inv_reaction_diffusion", "skellam", "tidyinvasion",
+  parsnip::set_dependency("inv_reaction_diffusion", "skellam", "tidyinvadr",
     mode = "regression"
   )
   parsnip::set_model_arg(
     model = "inv_reaction_diffusion", eng = "skellam", parsnip = "growth_rate",
-    original = "growth_rate", func = list(pkg = "tidyinvasion", fun = "spread_growth_rate"),
+    original = "growth_rate", func = list(pkg = "tidyinvadr", fun = "spread_growth_rate"),
     has_submodel = FALSE
   )
   parsnip::set_model_arg(
     model = "inv_reaction_diffusion", eng = "skellam", parsnip = "diffusion",
-    original = "diffusion", func = list(pkg = "tidyinvasion", fun = "spread_diffusion"),
+    original = "diffusion", func = list(pkg = "tidyinvadr", fun = "spread_diffusion"),
     has_submodel = FALSE
   )
   parsnip::set_fit(
     model = "inv_reaction_diffusion", eng = "skellam", mode = "regression",
     value = list(
       interface = "data.frame", protect = c("x", "y"),
-      func = c(pkg = "tidyinvasion", fun = "inv_rd_fit"), defaults = list()
+      func = c(pkg = "tidyinvadr", fun = "inv_rd_fit"), defaults = list()
     )
   )
   parsnip::set_encoding(

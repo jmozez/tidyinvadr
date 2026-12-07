@@ -18,7 +18,7 @@
 \alias{glance.inv_sdm_fit}
 \alias{tidy.inv_rd_fit}
 \alias{glance.inv_rd_fit}
-\title{Tidy, glance and augment tidyinvasion models}
+\title{Tidy, glance and augment tidyinvadr models}
 \usage{
 \method{tidy}{inv_establishment}(x, conf_int = TRUE, conf_level = NULL, ...)
 
@@ -74,7 +74,7 @@ Defaults to the best by AIC.}
 A tibble.
 }
 \description{
-broom-style summaries for the model objects returned by tidyinvasion:
+broom-style summaries for the model objects returned by tidyinvadr:
 \code{tidy()} gives one row per parameter, \code{glance()} one row of model-level
 statistics and \code{augment()} the data with fitted values.
 }

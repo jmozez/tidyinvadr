@@ -1,6 +1,6 @@
 # S3 tibble subclasses built on vctrs ------------------------------------
 #
-# Every tidyinvasion class stores its metadata in a single "inv_meta"
+# Every tidyinvadr class stores its metadata in a single "inv_meta"
 # attribute. `required` lists the columns that must survive a dplyr verb for
 # the class to be kept; if any is dropped the result falls back to a tibble.
 
