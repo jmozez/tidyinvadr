@@ -24,7 +24,10 @@ breakpoint.}
 }
 \value{
 An object of class \code{inv_lag}: a list with the series (\code{time}, \code{n},
-\code{cumulative}, fitted values), breakpoint, growth rates and AIC values.
+\code{cumulative}, fitted values), breakpoint, growth rates, AIC values and
+the \code{pattern}: \code{"lag"} (slow growth, then faster), \code{"slowdown"} (two
+phases fit better, but growth slowed after the break, as when a range
+fills up; not a lag) or \code{"one phase"}.
 Use \code{\link[=tidy]{tidy()}}, \code{\link[=glance]{glance()}}, \code{\link[=augment]{augment()}} and \code{\link[=autoplot]{autoplot()}}.
 }
 \description{

@@ -142,6 +142,22 @@ cane_toad_sources <- do.call(rbind, lapply(ds_keys, function(k) {
 }))
 cane_toad_sources <- tibble::as_tibble(cane_toad_sources[order(-cane_toad_sources$n_records), ])
 
+
+# Release sites of the cane toad, 1935-1937: the sugar-growing districts of
+# coastal Queensland where toads bred at Meringa (Gordonvale) were released
+# (Easteal 1981). Coordinates are approximate town centres; the earliest GBIF
+# records in cane_toad (1936-1937) fall next to each site.
+cane_toad_releases <- tibble::tibble(
+  site = c("Gordonvale", "Ingham", "Ayr", "Mackay", "Bundaberg"),
+  lon = c(145.79, 146.16, 147.40, 149.19, 152.35),
+  lat = c(-17.10, -18.65, -19.57, -21.14, -24.87),
+  first_record = vapply(seq_len(5), function(i) {
+    d <- sqrt((cane_toad$lon - c(145.79, 146.16, 147.40, 149.19, 152.35)[i])^2 +
+      (cane_toad$lat - c(-17.10, -18.65, -19.57, -21.14, -24.87)[i])^2)
+    as.integer(min(cane_toad$year[d < 0.5]))
+  }, integer(1))
+)
+
 # ---------------------------------------------------------------------------
 # 2. Simulated datasets
 # ---------------------------------------------------------------------------
@@ -298,7 +314,7 @@ inv_sdm_data <- tibble::tibble(
 # ---------------------------------------------------------------------------
 
 dir.create("data", showWarnings = FALSE)
-for (nm in c("cane_toad", "cane_toad_sources", "inv_introductions", "inv_surveys",
+for (nm in c("cane_toad", "cane_toad_sources", "cane_toad_releases", "inv_introductions", "inv_surveys",
   "inv_dispersal", "inv_plots", "inv_communities", "inv_impacts", "inv_horizon",
   "inv_sdm_data")) {
   obj <- get(nm)

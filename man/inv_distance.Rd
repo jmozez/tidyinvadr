@@ -9,8 +9,10 @@ inv_distance(.data, origin, lon = NULL, lat = NULL, name = "distance_km")
 \arguments{
 \item{.data}{A data frame, \code{\link[=inv_occurrence]{inv_occurrence()}} table or \code{sf} POINT layer.}
 
-\item{origin}{Numeric vector of length two: the x (longitude) and y
-(latitude) of the origin.}
+\item{origin}{The introduction point: a numeric vector of length two, the
+x (longitude) and y (latitude). For an invasion started at several
+sites, a matrix or data frame with two columns (x, y) and one row per
+site: the distance is then to the nearest site.}
 
 \item{lon, lat}{<\code{\link[tidyselect:language]{tidy-select}}> Coordinate columns.
 Not needed for \verb{<inv_occurrence>} or \code{sf} input.}

@@ -1,0 +1,122 @@
+---
+title: "Get started with tidyinvasion"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with tidyinvasion}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5, dpi = 110, message = FALSE)
+```
+
+tidyinvasion follows a biological invasion from introduction to impact:
+how many individuals arrive, whether they establish, how fast the
+population spreads, and what it does to native communities. Every function
+takes a data frame and returns a tibble.
+
+```{r}
+library(tidyinvasion)
+library(dplyr)
+library(ggplot2)
+```
+
+## The cane toad in Australia
+
+`cane_toad` holds 6,680 real, openly licensed GBIF records of the cane toad
+(*Rhinella marina*), released at Gordonvale, Queensland, in 1935. Declare
+the coordinates and the time once:
+
+```{r}
+toads <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year,
+  species = species
+)
+toads
+```
+
+```{r map, fig.height = 5}
+autoplot(toads)
+```
+
+## How fast is the front moving?
+
+Toads were first released at Gordonvale in 1935, and toads bred there were
+released in four more sugar-growing districts by 1937
+(`cane_toad_releases`). Measuring from Gordonvale alone would make the front
+jump 1,100 km in 1937, when the Bundaberg toads are first recorded, so each
+record's distance is taken from the nearest release site. The 95th
+percentile of these distances tracks the front while ignoring stray
+records:
+
+```{r}
+cane_toad_releases
+spread <- inv_spread_rate(toads,
+  origin = cane_toad_releases[c("lon", "lat")], quantile = 0.95
+)
+glance(spread)
+autoplot(spread)
+```
+
+## Was there a lag phase?
+
+```{r}
+lag <- inv_lag_phase(toads)
+glance(lag)
+```
+
+Two phases fit far better than one, but growth slowed after the break
+rather than speeding up, so it is not a lag. `inv_interpret()` says so in
+plain words:
+
+```{r}
+inv_interpret(lag)
+```
+
+## Introduction and establishment
+
+How does the chance of establishment rise with propagule size? A Weibull
+dose-response model gives n50, the propagule size at which half of
+introductions establish (Leung et al. 2004):
+
+```{r}
+est <- inv_establishment_prob(inv_introductions, established, propagule_size,
+  model = "weibull"
+)
+glance(est)
+autoplot(est)
+```
+
+## Imperfect detection
+
+Repeat surveys separate whether a species is present from whether it was
+seen (single-season occupancy):
+
+```{r}
+inv_detection_prob(inv_surveys, surveys = starts_with("visit"), .by = habitat) |>
+  select(habitat, naive_occupancy, psi, p, surveys_needed)
+```
+
+## Dispersal kernels
+
+```{r}
+kern <- inv_dispersal_kernel(inv_dispersal, distance_m)
+glance(kern) |> select(family, AIC, delta_AIC, mean_distance, q99_distance)
+```
+
+## Ask tidyvisor
+
+`inv_interpret()` explains a result, says what to check next and how to
+report it; `inv_advise()` recommends the analysis before it is run. With
+[tidyvisor](https://tidyvisor.in4metrix.dev) installed, `tidyvisor()` calls
+them for you.
+
+```{r}
+inv_interpret(spread)
+```
+
+## Data
+
+`cane_toad` and `cane_toad_sources` are real GBIF data (CC0 1.0 and CC BY
+4.0; credit the datasets in `cane_toad_sources`). The other example data
+are simulated to show the methods.

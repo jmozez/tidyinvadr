@@ -14,10 +14,11 @@ knitr::opts_chunk$set(
 )
 ```
 
-# tidyinvasion
+# tidyinvasion <a href="https://tidyinvasion.in4metrix.dev/"><img src="man/figures/logo.png" align="right" height="139" alt="tidyinvasion website" /></a>
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/jmozez/tidyinvasion/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/R-CMD-check.yaml)
+[![Test coverage](https://github.com/jmozez/tidyinvasion/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/test-coverage.yaml)
 [![Lint](https://github.com/jmozez/tidyinvasion/actions/workflows/lint.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/lint.yaml)
 [![Website deploy](https://github.com/jmozez/tidyinvasion/actions/workflows/vercel.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/vercel.yaml)
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/jmozez/tidyinvasion)
@@ -73,11 +74,15 @@ toads <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year,
 toads
 ```
 
-How fast has the range front advanced? The 95th percentile of distances
-from Gordonvale limits the effect of stray records:
+How fast has the range front advanced? Toads were released at five sites
+along the Queensland coast from 1935 to 1937 (`cane_toad_releases`), so
+each record's distance is measured from the nearest release site; the 95th
+percentile of distances limits the effect of stray records:
 
 ```{r spread}
-spread <- inv_spread_rate(toads, origin = c(145.79, -17.10), quantile = 0.95)
+cane_toad_releases
+spread <- inv_spread_rate(toads, origin = cane_toad_releases[c("lon", "lat")],
+  quantile = 0.95)
 glance(spread)
 ```
 
@@ -145,6 +150,16 @@ scores <- lapply(folds$splits, function(split) {
 dplyr::bind_rows(scores) |>
   dplyr::summarise(mean = mean(.estimate, na.rm = TRUE), .by = .metric)
 ```
+
+## Ask tidyvisor
+
+`inv_interpret()` explains a result in plain sentences: the spread
+rate, lag phase, n50 or best dispersal kernel with their uncertainty,
+what to check next (recording effort, the kernel tail) and how to report
+it, with the Results sentence, figure and methods for the paper.
+`inv_advise()` recommends the analysis before it is run. With
+[tidyvisor](https://tidyvisor.in4metrix.dev) installed, `tidyvisor()`
+calls them for you.
 
 ## Data
 
