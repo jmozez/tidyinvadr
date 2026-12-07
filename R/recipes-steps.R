@@ -147,7 +147,7 @@ tidy.step_inv_background <- function(x, ...) {
 #' @rdname step_inv_background
 #' @export
 required_pkgs.step_inv_background <- function(x, ...) {
-  c("tidyinvasion")
+  c("tidyinvadr")
 }
 
 # Propagule pressure lags -------------------------------------------------
@@ -300,7 +300,7 @@ tidyr_crossing <- function(terms, lag) {
 #' @rdname step_inv_propagule_lags
 #' @export
 required_pkgs.step_inv_propagule_lags <- function(x, ...) {
-  c("tidyinvasion")
+  c("tidyinvadr")
 }
 
 # Environmental distance and novelty --------------------------------------
@@ -465,5 +465,5 @@ tidy.step_inv_env_distance <- function(x, ...) {
 #' @rdname step_inv_env_distance
 #' @export
 required_pkgs.step_inv_env_distance <- function(x, ...) {
-  c("tidyinvasion")
+  c("tidyinvadr")
 }

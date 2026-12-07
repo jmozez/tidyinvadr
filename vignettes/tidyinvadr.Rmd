@@ -1,8 +1,8 @@
 ---
-title: "Get started with tidyinvasion"
+title: "Get started with tidyinvadr"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Get started with tidyinvasion}
+  %\VignetteIndexEntry{Get started with tidyinvadr}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -11,13 +11,13 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5, dpi = 110, message = FALSE)
 ```
 
-tidyinvasion follows a biological invasion from introduction to impact:
+tidyinvadr follows a biological invasion from introduction to impact:
 how many individuals arrive, whether they establish, how fast the
 population spreads, and what it does to native communities. Every function
 takes a data frame and returns a tibble.
 
 ```{r}
-library(tidyinvasion)
+library(tidyinvadr)
 library(dplyr)
 library(ggplot2)
 ```

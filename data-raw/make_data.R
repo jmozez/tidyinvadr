@@ -1,4 +1,4 @@
-# Build the datasets shipped with tidyinvasion.
+# Build the datasets shipped with tidyinvadr.
 #
 # Run from the package root with:  source("data-raw/make_data.R")
 #

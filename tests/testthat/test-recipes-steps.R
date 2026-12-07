@@ -18,7 +18,7 @@ test_that("step_inv_background subsamples background to the ratio", {
   expect_equal(td$ratio, 2)
   expect_equal(tidy(rec, number = 1)$terms, "presence")
   expect_true(any(grepl("Background subsampling", cli::cli_fmt(print(prepped)))))
-  expect_equal(required_pkgs(rec$steps[[1]]), "tidyinvasion")
+  expect_equal(required_pkgs(rec$steps[[1]]), "tidyinvadr")
 })
 
 test_that("stratified background spreads across environmental clusters", {
@@ -55,7 +55,7 @@ test_that("step_inv_propagule_lags computes lags and cumulative pressure", {
   td <- tidy(prep(rec), number = 1)
   expect_equal(nrow(td), 2)
   expect_true(any(grepl("Propagule pressure lags", cli::cli_fmt(print(prep(rec))))))
-  expect_equal(required_pkgs(rec$steps[[1]]), "tidyinvasion")
+  expect_equal(required_pkgs(rec$steps[[1]]), "tidyinvadr")
   expect_error(step_inv_propagule_lags(recipe(~., data = d), pp, time = year, lag = 0), "positive")
   expect_error(prep(recipe(~., data = d) |> step_inv_propagule_lags(region, time = year)))
 })
@@ -85,12 +85,12 @@ test_that("step_inv_env_distance computes Mahalanobis distance and MESS", {
   mx <- max(train$a)
   mn <- min(train$a)
   expect_equal(out$env_mess[2], min(100 * (mx - 100) / (mx - mn),
-    tidyinvasion:::mess_score(10, sort(train$b), min(train$b), max(train$b))))
+    tidyinvadr:::mess_score(10, sort(train$b), min(train$b), max(train$b))))
   td <- tidy(prepped, number = 1)
   expect_equal(td$terms, c("a", "b"))
   expect_equal(td$mean, unname(colMeans(train)))
   expect_true(any(grepl("Environmental distance", cli::cli_fmt(print(prepped)))))
-  expect_equal(required_pkgs(rec$steps[[1]]), "tidyinvasion")
+  expect_equal(required_pkgs(rec$steps[[1]]), "tidyinvadr")
 })
 
 test_that("step_inv_env_distance can use presences as the reference", {
