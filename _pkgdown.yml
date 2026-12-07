@@ -1,4 +1,4 @@
-url: https://tidyinvasion.in4metrix.dev/
+url: https://tidyinvadr.in4metrix.dev/
 
 template:
   bootstrap: 5
@@ -33,9 +33,9 @@ figures:
 
 repo:
   url:
-    home: https://github.com/jmozez/tidyinvasion/
-    source: https://github.com/jmozez/tidyinvasion/blob/main/
-    issue: https://github.com/jmozez/tidyinvasion/issues/
+    home: https://github.com/jmozez/tidyinvadr/
+    source: https://github.com/jmozez/tidyinvadr/blob/main/
+    issue: https://github.com/jmozez/tidyinvadr/issues/
   branch: main
 
 navbar:
@@ -62,9 +62,9 @@ navbar:
         - text: "tidyepidemio: Epidemiological analysis"
           icon: fa-virus
           href: https://tidyepidemio.in4metrix.dev/
-        - text: "tidyinvasion: Invasion biology and biosecurity"
+        - text: "tidyinvadr: Invasion biology and biosecurity"
           icon: fa-seedling
-          href: https://tidyinvasion.in4metrix.dev/
+          href: https://tidyinvadr.in4metrix.dev/
         - text: "tidymetr: Meta-analysis and evidence synthesis"
           icon: fa-layer-group
           href: https://tidymetr.in4metrix.dev/
@@ -80,13 +80,13 @@ navbar:
     github:
       icon: fa-github
       aria-label: Source code on GitHub
-      href: https://github.com/jmozez/tidyinvasion
+      href: https://github.com/jmozez/tidyinvadr
     news:
       text: News
       href: news/index.html
 
 home:
-  title: "tidyinvasion: Tidy Tools for Invasion Biology"
+  title: "tidyinvadr: Tidy Tools for Invasion Biology"
   sidebar:
     structure: [links, license, community, citation, authors, dev]
 

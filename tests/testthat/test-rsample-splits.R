@@ -23,7 +23,7 @@ test_that("blocks never straddle folds and buffers remove nearby training rows",
   test <- inv_sdm_data[s$out_id, ]
   train <- inv_sdm_data[s$in_id, ]
   dmin <- vapply(seq_len(nrow(train)), function(i) {
-    min(tidyinvasion:::inv_dist_km(train$lon[i], train$lat[i], test$lon, test$lat))
+    min(tidyinvadr:::inv_dist_km(train$lon[i], train$lat[i], test$lon, test$lat))
   }, numeric(1))
   expect_true(all(dmin > 50))
   no_buf <- length(setdiff(seq_len(nrow(inv_sdm_data)), s$out_id))

@@ -14,22 +14,22 @@ knitr::opts_chunk$set(
 )
 ```
 
-# tidyinvasion <a href="https://tidyinvasion.in4metrix.dev/"><img src="man/figures/logo.png" align="right" height="139" alt="tidyinvasion website" /></a>
+# tidyinvadr <a href="https://tidyinvadr.in4metrix.dev/"><img src="man/figures/logo.png" align="right" height="139" alt="tidyinvadr website" /></a>
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/jmozez/tidyinvasion/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/R-CMD-check.yaml)
-[![Test coverage](https://github.com/jmozez/tidyinvasion/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/test-coverage.yaml)
-[![Lint](https://github.com/jmozez/tidyinvasion/actions/workflows/lint.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/lint.yaml)
-[![Website deploy](https://github.com/jmozez/tidyinvasion/actions/workflows/vercel.yaml/badge.svg)](https://github.com/jmozez/tidyinvasion/actions/workflows/vercel.yaml)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/jmozez/tidyinvasion)
+[![R-CMD-check](https://github.com/jmozez/tidyinvadr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jmozez/tidyinvadr/actions/workflows/R-CMD-check.yaml)
+[![Test coverage](https://github.com/jmozez/tidyinvadr/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/jmozez/tidyinvadr/actions/workflows/test-coverage.yaml)
+[![Lint](https://github.com/jmozez/tidyinvadr/actions/workflows/lint.yaml/badge.svg)](https://github.com/jmozez/tidyinvadr/actions/workflows/lint.yaml)
+[![Website deploy](https://github.com/jmozez/tidyinvadr/actions/workflows/vercel.yaml/badge.svg)](https://github.com/jmozez/tidyinvadr/actions/workflows/vercel.yaml)
+[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/jmozez/tidyinvadr)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/jmozez/tidyinvasion/blob/main/LICENSE.md)
-[![Website](https://img.shields.io/badge/website-tidyinvasion.in4metrix.dev-1A9E93)](https://tidyinvasion.in4metrix.dev)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/jmozez/tidyinvadr/blob/main/LICENSE.md)
+[![Website](https://img.shields.io/badge/website-tidyinvadr.in4metrix.dev-1A9E93)](https://tidyinvadr.in4metrix.dev)
 [![Advice with tidyvisor](https://img.shields.io/badge/advice%20with-tidyvisor-1A9E93)](https://tidyvisor.in4metrix.dev)
 [![Maps with tidymapr](https://img.shields.io/badge/maps%20with-tidymapr-11376B)](https://tidymapr.in4metrix.dev)
 <!-- badges: end -->
 
-tidyinvasion brings the quantitative toolkit of invasion biology into the
+tidyinvadr brings the quantitative toolkit of invasion biology into the
 tidyverse and tidymodels. It follows an invasion from introduction to
 impact:
 
@@ -58,7 +58,7 @@ Install the development version from GitHub:
 
 ```r
 # install.packages("pak")
-pak::pak("jmozez/tidyinvasion")
+pak::pak("jmozez/tidyinvadr")
 ```
 
 ## Example: the cane toad invasion of Australia
@@ -67,7 +67,7 @@ pak::pak("jmozez/tidyinvasion")
 (*Rhinella marina*), released at Gordonvale, Queensland, in 1935.
 
 ```{r occ}
-library(tidyinvasion)
+library(tidyinvadr)
 
 toads <- inv_occurrence(cane_toad, lon = lon, lat = lat, time = year,
   species = species)
@@ -183,11 +183,11 @@ made. When you use `cane_toad`, please cite GBIF and credit the datasets in
 
 ## A family of packages
 
-tidyinvasion works alongside the author's other tidy packages, all
+tidyinvadr works alongside the author's other tidy packages, all
 optional:
 
 * [tidymapr](https://tidymapr.in4metrix.dev) is the spatial companion.
-  It maps tidyinvasion's spatial outputs, such as `<inv_occurrence>`
+  It maps tidyinvadr's spatial outputs, such as `<inv_occurrence>`
   records, spread fronts and SDM predictions, with basemaps, projections
   and remote sensing layers.
 * [tidyvisor](https://github.com/jmozez/tidyvisor) is the advisor that
