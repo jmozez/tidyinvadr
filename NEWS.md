@@ -1,5 +1,9 @@
 # tidyinvadr (development version)
 
+* Installation instructions now recommend r-universe binaries (no Rtools or Xcode
+  needed on Windows or macOS), and there is a new Installation and
+  troubleshooting article.
+
 * The package is renamed from tidyinvasion to tidyinvadr. The functions and
   their `inv_` prefix are unchanged, so existing code only needs
   `library(tidyinvadr)`. The website moves to <https://tidyinvadr.in4metrix.dev/>.
