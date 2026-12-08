@@ -54,12 +54,30 @@ accepted when sf is installed.
 
 ## Installation
 
-Install the development version from GitHub:
+The quickest and most reliable way to install `tidyinvadr` is from r-universe,
+which serves ready-made binaries for Windows and macOS. You do not need
+Rtools, Xcode or a compiler:
 
 ```r
-# install.packages("pak")
-pak::pak("jmozez/tidyinvadr")
+install.packages(
+  "tidyinvadr",
+  repos = c("https://jmozez.r-universe.dev", "https://cloud.r-project.org")
+)
 ```
+
+Listing both repositories means every dependency also arrives as a binary.
+Binaries are built for the current R release and the one before it, so
+update R first if you are more than a release behind (the minimum is R 4.1.0).
+tidyinvadr itself is pure R, so even a source install needs no compiler.
+If anything goes wrong, see
+[Installation and troubleshooting](https://tidyinvadr.in4metrix.dev/articles/installation.html).
+
+**For developers only:** installing from GitHub with
+`pak::pak("jmozez/tidyinvadr")` or `remotes::install_github("jmozez/tidyinvadr")`
+builds from source. On Windows that needs
+[Rtools](https://cran.r-project.org/bin/windows/Rtools/), and on macOS it
+needs the Xcode command-line tools (and gfortran for some packages). Most
+users should use the r-universe line above instead.
 
 ## Example: the cane toad invasion of Australia
 
