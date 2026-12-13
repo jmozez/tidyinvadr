@@ -1,4 +1,4 @@
-# tidyinvadr (development version)
+# tidyinvadr 0.1.0
 
 * Installation instructions now recommend r-universe binaries (no Rtools or Xcode
   needed on Windows or macOS), and there is a new Installation and
@@ -18,8 +18,6 @@
   not yet recorded.
 * `inv_seicat_score()` classifies socio-economic impacts with the SEICAT
   scheme (Bacher et al. 2018), alongside the existing EICAT scoring.
-
-# tidyinvadr 0.1.0
 
 * First version. Covers introduction (propagule pressure, establishment
   dose-response, detection and occupancy), spread (distances, spread rates,
